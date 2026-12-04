@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-mind",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Sync notes to your MIND knowledge graph and ask MIND from any note.",
 	"main": "main.js",
 	"type": "module",
