@@ -13,7 +13,12 @@ export async function syncActiveNote(plugin: MindPlugin, file: TFile): Promise<v
 	const frontmatter = plugin.app.metadataCache.getFileCache(file)?.frontmatter;
 	const tags = collectTags(plugin.settings.syncTags, frontmatter?.tags);
 	const previous = plugin.settings.syncedNotes[file.path];
-	const notice = new Notice(`Sending "${file.basename}" to MIND…`, 0);
+	const notice = new Notice(
+		previous
+			? `Updating "${file.basename}" in MIND… This can take up to a minute.`
+			: `Sending "${file.basename}" to MIND…`,
+		0,
+	);
 	try {
 		const entry = await plugin.client.remember(file.basename, content, tags, previous?.entryId);
 		const entryId = entry.entry_id ?? entry.id;
